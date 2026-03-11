@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maktab davomat tizimi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Maktab kelib-ketish hisoboti</h1>
+      <p class="subtitle">Yuz ma'lumoti orqali davomatni Excel faylga yozish</p>
+
+      <section class="card">
+        <h2>1) O'quvchini ro'yxatdan o'tkazish</h2>
+        <div class="row">
+          <input id="studentName" type="text" placeholder="Ism" />
+          <input id="studentClass" type="text" placeholder="Sinf (masalan 9-A)" />
+          <button id="registerBtn">Ro'yxatdan o'tkazish</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2) Davomatni belgilash</h2>
+        <div class="row">
+          <select id="actionSelect">
+            <option value="arrival">Keldi</option>
+            <option value="departure">Ketdi</option>
+          </select>
+          <button id="attendanceBtn">Davomatni yuborish</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Kamera</h2>
+        <video id="video" autoplay playsinline></video>
+        <canvas id="canvas" hidden></canvas>
+      </section>
+
+      <section class="card">
+        <h2>Natija</h2>
+        <pre id="result">Tizim tayyor...</pre>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
